@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineRank — WebAssembly Movie Recommendations</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">&#9733;</span>
+        <div>
+          <h1>CineRank</h1>
+          <p class="subtitle">C + WebAssembly Movie Recommendation Engine</p>
+        </div>
+      </div>
+      <div id="status-banner" class="status-banner" role="status" aria-live="polite"></div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <section class="panel" aria-labelledby="add-movie-heading">
+          <h2 id="add-movie-heading">Add Movie</h2>
+          <form id="add-movie-form" class="stack-form">
+            <label class="field">
+              <span>Movie Name</span>
+              <input
+                type="text"
+                id="movie-name"
+                name="name"
+                maxlength="127"
+                placeholder="e.g. Blade Runner 2049"
+                required
+              >
+            </label>
+            <label class="field">
+              <span>Genre</span>
+              <input
+                type="text"
+                id="movie-genre"
+                name="genre"
+                maxlength="63"
+                list="genre-suggestions"
+                placeholder="e.g. Sci-Fi"
+                required
+              >
+              <datalist id="genre-suggestions">
+                <option value="Sci-Fi"></option>
+                <option value="Action"></option>
+                <option value="Drama"></option>
+                <option value="Thriller"></option>
+                <option value="Animation"></option>
+                <option value="Comedy"></option>
+                <option value="Crime"></option>
+                <option value="Horror"></option>
+              </datalist>
+            </label>
+            <button type="submit" class="btn btn-primary">Add Movie</button>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="recommendations-heading">
+          <div class="panel-header">
+            <h2 id="recommendations-heading">Top Recommendations</h2>
+            <span id="rec-count" class="pill">0</span>
+          </div>
+          <ol id="recommendations-list" class="rec-list"></ol>
+        </section>
+      </aside>
+
+      <section class="catalog-section" aria-labelledby="catalog-heading">
+        <div class="catalog-header">
+          <div>
+            <h2 id="catalog-heading">All Movies</h2>
+            <p id="catalog-meta" class="muted">Loading WebAssembly engine...</p>
+          </div>
+          <form id="search-form" class="search-bar" role="search">
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Search movies by title..."
+              aria-label="Search movies by title"
+            >
+            <button type="submit" class="btn btn-secondary">Search</button>
+            <button type="button" id="clear-search-btn" class="btn btn-ghost" hidden>Clear</button>
+          </form>
+        </div>
+
+        <div id="movies-grid" class="movies-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="movie_engine.js"></script>
+</body>
+</html>

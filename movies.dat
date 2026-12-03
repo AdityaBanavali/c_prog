@@ -1,0 +1,8 @@
+id,name,genre,total_rating,rating_count,average_rating
+1,"Inception","Sci-Fi",9.400000,2,4.700000
+2,"The Dark Knight","Action",9.800000,2,4.900000
+3,"Interstellar","Sci-Fi",9.200000,2,4.600000
+4,"Parasite","Thriller",9.600000,2,4.800000
+5,"Spirited Away","Animation",9.000000,2,4.500000
+6,"blade runner","Action",0.000000,0,0.000000
+7,"don","Action",9.000000,2,4.500000

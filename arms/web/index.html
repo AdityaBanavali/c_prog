@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARMS — BNM Institute of Technology</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">BNMIT</div>
+        <div>
+          <h1 class="brand-title">Academic Record Management System</h1>
+          <p class="brand-subtitle">BNM Institute of Technology &bull; Student Academic Portal</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Primary Navigation">
+        <button class="nav-tab active" data-tab="dashboard" role="tab" aria-selected="true">Dashboard</button>
+        <button class="nav-tab" data-tab="register" role="tab" aria-selected="false">Register Student</button>
+        <button class="nav-tab" data-tab="manage" role="tab" aria-selected="false">Manage Records</button>
+        <button class="nav-tab" data-tab="reports" role="tab" aria-selected="false">Reports</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- DASHBOARD -->
+    <section id="tab-dashboard" class="tab-panel active" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2>Academic Overview</h2>
+          <p class="muted">Real-time student metrics persisted in browser localStorage</p>
+        </div>
+        <button id="reset-demo-btn" class="btn btn-outline btn-sm" type="button">Reset Sample Data</button>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <span class="kpi-label">Total Students</span>
+          <strong class="kpi-value" id="kpi-total">0</strong>
+          <span class="kpi-meta" id="kpi-pass-rate">0% pass rate</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Average Attendance %</span>
+          <strong class="kpi-value" id="kpi-attendance">0.0%</strong>
+          <span class="kpi-meta">Target minimum: 75.0%</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Average Marks</span>
+          <strong class="kpi-value" id="kpi-marks">0.0</strong>
+          <span class="kpi-meta">Out of 100.00</span>
+        </article>
+        <article class="kpi-card kpi-highlight">
+          <span class="kpi-label">Top Performer</span>
+          <strong class="kpi-value" id="kpi-top-name">—</strong>
+          <span class="kpi-meta" id="kpi-top-detail">No records yet</span>
+        </article>
+      </div>
+
+      <div class="dashboard-split">
+        <div class="card">
+          <div class="card-header">
+            <h3>Grade Distribution</h3>
+            <span class="badge badge-teal">A: 85+ &bull; B: 70+ &bull; C: 55+ &bull; D: 40+ &bull; F: &lt;40</span>
+          </div>
+          <div id="grade-bars" class="grade-bars"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Recent Student Records</h3>
+            <button class="btn-link" type="button" data-goto="manage">View all &rarr;</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table compact">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Dept</th>
+                  <th>Marks</th>
+                  <th>Grade</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-recent-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTER STUDENT -->
+    <section id="tab-register" class="tab-panel" role="tabpanel" hidden>
+      <div class="section-head">
+        <div>
+          <h2>Register Student</h2>
+          <p class="muted">Add a new academic record. Grade is calculated automatically on submission.</p>
+        </div>
+      </div>
+
+      <div class="card form-card">
+        <form id="register-form" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="reg-id">Student ID <span class="req">*</span></label>
+              <input id="reg-id" type="text" placeholder="e.g., 1BG24ME029" maxlength="20" required />
+              <small class="hint">Unique USN / Roll Number (uppercase normalized)</small>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-name">Full Name <span class="req">*</span></label>
+              <input id="reg-name" type="text" placeholder="e.g., Aarav Sharma" maxlength="64" required />
+            </div>
+
+            <div class="form-group">
+              <label for="reg-dept">Department <span class="req">*</span></label>
+              <select id="reg-dept" required>
+                <option value="">Select Department</option>
+                <option value="Computer Science &amp; Engineering">Computer Science &amp; Engineering</option>
+                <option value="Information Science &amp; Engineering">Information Science &amp; Engineering</option>
+                <option value="Artificial Intelligence &amp; ML">Artificial Intelligence &amp; ML</option>
+                <option value="Electronics &amp; Communication">Electronics &amp; Communication</option>
+                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                <option value="Electrical &amp; Electronics">Electrical &amp; Electronics</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-course">Course <span class="req">*</span></label>
+              <input id="reg-course" type="text" placeholder="e.g., Data Structures &amp; Algorithms" maxlength="64" required />
+            </div>
+
+            <div class="form-group">
+              <label for="reg-attendance">Attendance % <span class="req">*</span></label>
+              <input id="reg-attendance" type="number" min="0" max="100" step="0.1" placeholder="0 – 100" required />
+            </div>
+
+            <div class="form-group">
+              <label for="reg-marks">Marks (0 – 100) <span class="req">*</span></label>
+              <input id="reg-marks" type="number" min="0" max="100" step="0.1" placeholder="0 – 100" required />
+            </div>
+          </div>
+
+          <div class="grade-preview-bar">
+            <span>Auto-Calculated Grade:</span>
+            <span id="reg-grade-preview" class="grade-pill grade-muted">—</span>
+          </div>
+
+          <p id="reg-error" class="form-error" role="alert"></p>
+
+          <div class="form-actions">
+            <button type="reset" class="btn btn-outline">Clear</button>
+            <button type="submit" class="btn btn-primary">Register Student</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- MANAGE RECORDS -->
+    <section id="tab-manage" class="tab-panel" role="tabpanel" hidden>
+      <div class="section-head">
+        <div>
+          <h2>Manage Records</h2>
+          <p class="muted">Search by Student ID or Name, click column headers to sort, or edit/delete rows.</p>
+        </div>
+        <div class="toolbar">
+          <div class="search-box">
+            <input id="search-input" type="search" placeholder="Search by ID or Name..." aria-label="Search students" />
+          </div>
+          <span id="record-count-label" class="count-chip">0 records</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="sortable" data-sort="id">Student ID <span class="sort-ind"></span></th>
+                <th class="sortable" data-sort="name">Full Name <span class="sort-ind"></span></th>
+                <th class="sortable" data-sort="department">Department <span class="sort-ind"></span></th>
+                <th class="sortable" data-sort="course">Course <span class="sort-ind"></span></th>
+                <th class="sortable num" data-sort="attendance">Attendance % <span class="sort-ind"></span></th>
+                <th class="sortable num" data-sort="marks">Marks <span class="sort-ind"></span></th>
+                <th class="sortable center" data-sort="grade">Grade <span class="sort-ind"></span></th>
+                <th class="center">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="records-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPORTS -->
+    <section id="tab-reports" class="tab-panel" role="tabpanel" hidden>
+      <div class="section-head">
+        <div>
+          <h2>Report Generation</h2>
+          <p class="muted">Generate, print, or download an individual Student Mark Sheet or full Class Performance Summary.</p>
+        </div>
+      </div>
+
+      <div class="card report-controls">
+        <div class="report-control-row">
+          <div class="form-group inline-group">
+            <label for="report-type">Report Type</label>
+            <select id="report-type">
+              <option value="individual">Individual Student Mark Sheet</option>
+              <option value="class">Full Class Performance Summary</option>
+            </select>
+          </div>
+
+          <div class="form-group inline-group" id="report-student-wrap">
+            <label for="report-student-select">Select Student</label>
+            <select id="report-student-select"></select>
+          </div>
+
+          <div class="report-actions">
+            <button id="generate-report-btn" class="btn btn-primary" type="button">Generate Report</button>
+            <button id="print-report-btn" class="btn btn-teal" type="button">Print</button>
+            <button id="download-report-btn" class="btn btn-outline" type="button">Download .txt</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="report-preview" class="card report-sheet" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- EDIT MODAL -->
+  <div id="edit-modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+      <div class="modal-header">
+        <h3 id="edit-modal-title">Edit Student Record</h3>
+        <button id="edit-close-btn" class="icon-btn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="edit-form" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="edit-id">Student ID</label>
+            <input id="edit-id" type="text" readonly class="readonly-input" />
+          </div>
+          <div class="form-group">
+            <label for="edit-name">Full Name <span class="req">*</span></label>
+            <input id="edit-name" type="text" maxlength="64" required />
+          </div>
+          <div class="form-group">
+            <label for="edit-dept">Department <span class="req">*</span></label>
+            <select id="edit-dept" required>
+              <option value="Computer Science &amp; Engineering">Computer Science &amp; Engineering</option>
+              <option value="Information Science &amp; Engineering">Information Science &amp; Engineering</option>
+              <option value="Artificial Intelligence &amp; ML">Artificial Intelligence &amp; ML</option>
+              <option value="Electronics &amp; Communication">Electronics &amp; Communication</option>
+              <option value="Mechanical Engineering">Mechanical Engineering</option>
+              <option value="Electrical &amp; Electronics">Electrical &amp; Electronics</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="edit-course">Course <span class="req">*</span></label>
+            <input id="edit-course" type="text" maxlength="64" required />
+          </div>
+          <div class="form-group">
+            <label for="edit-attendance">Attendance % <span class="req">*</span></label>
+            <input id="edit-attendance" type="number" min="0" max="100" step="0.1" required />
+          </div>
+          <div class="form-group">
+            <label for="edit-marks">Marks (0 – 100) <span class="req">*</span></label>
+            <input id="edit-marks" type="number" min="0" max="100" step="0.1" required />
+          </div>
+        </div>
+        <div class="grade-preview-bar">
+          <span>Updated Grade:</span>
+          <span id="edit-grade-preview" class="grade-pill grade-muted">—</span>
+        </div>
+        <p id="edit-error" class="form-error" role="alert"></p>
+        <div class="form-actions">
+          <button id="edit-cancel-btn" type="button" class="btn btn-outline">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
